@@ -4,3 +4,4 @@ Layout Edite
 - 하지만 xaml과 html하고 다른 점은 부모 위젯의 크기에 영향을 받습니다.
 - 위젯의 크기와 자녀 크기 https://flutter.dev/docs/development/ui/layout/constraints
 - 애니메이션은 animation를 끝과 함께 distory를 해야 합니다. 메모리 leak이 발생할 수 있기 때문에.
+-Dart에는 Isolates, 이벤트 루프 및 비동기 프로그래밍을 지원하는 단일 스레드 실행 모델이 있습니다. Isolate를 생성하지 않는 한 Dart 코드는 메인 UI 스레드에서 실행되며 이벤트 루프에 의해 구동됩니다. Flutter의 이벤트 루프는 Android의 기본 Looper, 즉 기본 스레드에 연결된 Looper와 동일합니다.
