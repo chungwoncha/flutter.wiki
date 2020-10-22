@@ -88,3 +88,14 @@ Stream
 - Stream.periodic()은 특정 주기로 반복적으로 이벤트를 발생시키는 Stream 입니다.
 - Stream에 이벤트를 직접 지정하고 싶다면 StreamController 생성 후 add() 를 사용하면 됩니다.
 - 두개 이상의 listen를 생성하려면 broadcast를 사용합니다.
+- 재귀함수를 생성할때 return 대신 yield를 사용하고 메소드 뒤엔 async* 붙여서 생성합니다.
+
+
+
+C#
+- 모든 클래스는 object를 상속 받고 기본이 되는 class 입니다.
+- 출력시 데이터 순서를 지정하여서 출력합니다.
+- get,set 은 =로 처리 할 수 있습니다.
+- 상속 명령어는 : 으로 합니다.
+- sealed class A는 상속되지 않도록 처리 합니다.
+- 상속에서 자식 클래스에서 부모 클래스 생성자를 선언 및 파라메터를 전달 할땐 : base(a,b)로 호출 합니다.
