@@ -1,0 +1,4 @@
+- node.js을 설치 합니다.
+- Visual Studio Code 를 설치 하였습니다.
+- electron 폴더를 생성하고 이동 후 
+-asar 아카이브를 사용해서 배포가 가능합니다.
