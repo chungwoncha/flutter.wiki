@@ -1,0 +1,16 @@
+JavaScript
+- 해석형 언어로 컴파일이 필요없이 실행합니다. (c, c++은 컴파일러형 언어입니다.)
+- DOM은 구조화된 nodes와 property와 method를 갖고 있는 object입니다.
+- 인터프리트 방식으로써 동작하기 전에 다른 방식으로 코드를 변환 할 필요가 없습니다.
+- JavaScript 모듈을 정확히는 클라이언트이지만 Nods.js를 사용함으로서 서버측 코드도 가능합니다.
+- 각각의 script이 의존하지 않고 독립적으로 파싱되도 상관 없으면 async를 사용 하고, 의존하고 하나의 스크립트가 파싱 될때까지 기다려서야 한다면 defer을 사용합니다.
+- defer은 원하는 순서대로 작성합니다.
+- let은 한번만 선언 후 재활용 하지만 var는 같은 이름의 변수를 선언 할 수 있습니다.
+- addEventListener('EventType', 'Function')으로 이용 합니다. C#에선 btn.onClick += Function;으로 설정합니다.
+- CSS에서 선택자 중 .box { }는 클래스를 대상으로 하고, ID는 #unique { }으로 진행 합니다.
+- JavaScript 중 이벤트 순서가 capturing 과 bubbling이 있습니다.
+- capturing은 <HTML>부터 내려오면서 이벤트를 찾고, bubbling은 호출 된 object에서 부터 <HTML>까지 찾아옵니다. 최신 브라우저는 bubbling으로 동작합니다.
+- 상속 클래스 생성자를 부르는 법은 call을 이용합니다. C#에서는 super()로 호출합니다.
+- 개체 멤버 설정에는 .과 배열식 '[]'으로 접근이 가능합니다. '[]'방식은 동적으로 개체를 추가할 수 있습니다.
+- 프로토타입 ECMA5 부터 class와 extend을 지원 합니다.
+- JavaScript에서 비동기 코드에서 Promises와 같은 기능을 사용합니다.
