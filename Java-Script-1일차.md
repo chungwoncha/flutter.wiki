@@ -10,7 +10,7 @@ JavaScript
 - CSS에서 선택자 중 .box { }는 클래스를 대상으로 하고, ID는 #unique { }으로 진행 합니다.
 - JavaScript 중 이벤트 순서가 capturing 과 bubbling이 있습니다.
 - capturing은 <HTML>부터 내려오면서 이벤트를 찾고, bubbling은 호출 된 object에서 부터 <HTML>까지 찾아옵니다. 최신 브라우저는 bubbling으로 동작합니다.
-- 상속 클래스 생성자를 부르는 법은 call을 이용합니다. C#에서는 super()로 호출합니다.
+- 상속 클래스 생성자를 부르는 법은 .call을 이용합니다. C#에서는 super()로 호출합니다.
 - 개체 멤버 설정에는 .과 배열식 '[]'으로 접근이 가능합니다. '[]'방식은 동적으로 개체를 추가할 수 있습니다.
 - 프로토타입 ECMA5 부터 class와 extend을 지원 합니다.
 - JavaScript에서 비동기 코드에서 Promises와 같은 기능을 사용합니다.
