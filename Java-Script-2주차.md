@@ -1,0 +1,14 @@
+- JavaScript에서는 DOM에 액세스 할 수 없습니다.
+- Promise를 이용하여 비동기 작업을 설정합니다.
+- Promise.all([a,b,c]).then(values => { }); a,b,c에서 다 Promise를 반환하면 then이 실행 됩니다.
+- requestAnimationFrame()을 통행 애니메이션 최적화 되어있습니다.
+- async와 await 를 이용해서 동기화 프로그램을 만들 수 있습니다.
+- setTimeout()은 정확히 적힌 시간을 대기 합니다.
+- setInterval()은 코드 실행에 걸리는 시간을 포함해서 적힌 시간을 대기 합니다.
+- 프레임 속도를 지정하기 위해선 setInterval()/recursive setTimeout()을 이용해야합니다.
+- Node 및 Document로 UI를 변경 및 구성 할 수 있습니다.
+- Ajax 모델 서버에서 데이터를 가져오는 방법으로써 XHR, Fetch가 존재합니다.
+- XHR(XMLHttpRequest)로 요청 후 받아왔지만 요즘은 보안상의 문제로 사용되지 않습니다.
+- Fetch는 최근에 사용되는 방법으로서 Promise는 반환하여 .then과 함께 사용합니다.
+- 3D 캔버스는 2D Canvase와 별개인 WebGLAPI를 사용합니다.
+- WebGL은 OpenGL을 기반으로 하며 컴퓨터의 GPU와 직접 통신 할 수 있습니다.
