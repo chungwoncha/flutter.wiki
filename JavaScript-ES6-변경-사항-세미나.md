@@ -1,4 +1,4 @@
-<a href ="https://itstory.tk/entry/JavaScript-ES6-%EB%AC%B8%EB%B2%95-%EC%A0%95%EB%A6%AC#arrows"> <h2>참고 자료</h2> </a>
+<a href ="https://itstory.tk/entry/JavaScript-ES6-%EB%AC%B8%EB%B2%95-%EC%A0%95%EB%A6%AC#arrows">참고 자료 </a>
 
 - var 키워드를 주로 사용 했으나 let을 지원하기 시작했습니다. var는 함수단위의 스코프며, 중복 선언이 가능합니다. let은 블록 단위 스코프며, 중복 선언이 불가능합니다.
 
