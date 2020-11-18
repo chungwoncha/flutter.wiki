@@ -41,8 +41,16 @@ const animals = { cat: "CAT", dog: "DOG", tiger: "TIGER"};
 
 - modules import와 export를 지원합니다.
 
+- Weakmap, WeakSet을 지원합니다. weakmap은 키 값을 객체로 지정해야 하며, 참조하고 있는 값이 null이라면 메모리에서 삭제가 됩니다.
+
 - Proxy를 지원합니다. 프로퍼티 읽기(Get), 쓰기(set) 같은 객체에 가해지는 작업을 중간에서 가로채는 객체입니다. <a href="https://ko.javascript.info/proxy">부가설명</a>
+
+- Symbols은 새로운 원시타입으로 이름 충돌의 위험 없이 속성의 키로 사용할 수 있습니다.
+
+- subclassable built-ins(상속) 개념이 추가 되었습니다.
 
 - Promise는 비동기 프로그래밍을 위한 라이브러리를 지원합니다. 
 
 - Tail calls로써 재귀 알고리즘에 매우 큰 입력 값에도 안전하게 하였습니다. 안정성이 보안되었습니다.
+
+- Reflect는 Proxy와 같은 기능을 하지만 함수 객체가 아니므로 생성자(new 연산자)로 생성할 수 없습니다.
