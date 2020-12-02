@@ -1,5 +1,5 @@
 - Node.js을 이용해 컴퓨터를 컨트롤 합니다.
-- Node.js는 이벤트 기반의 플랫폼입니다. libuv(이벤트루프)을 제공합니다.
+- Node.js는 이벤트 기반의 플랫폼입니다. libuv라는 추상화된 lib이 이벤트루프를 제공합니다.
 - 런타임 환경은 chrome V8엔진을 제공합니다.
 - Javascript ES6 에서 import를 지원하지만 아직 Node.js에서는 지원하지 않습니다. 확장자를 mjs로 변경 후 사용 가능합니다.
 - 웹서버의 기본 포트는 80입니다.
@@ -13,7 +13,20 @@
 - node.js는 이벤트루프와 단일 쓰레드 모델을 사용합니다.
 - npm에서 일부 패키지를 설치 할 떄 python을 요구 하므로 호환성을 맞추기 위하여 파이썬 런타임도 설치해야합니다.
 - let enevnetEmitter = event.Event.EventEmitter()을 통해 이벤트 핸들러를 생성하고 evnetEmitter.emit('connection') 이벤트를 발생, eventEmitter.on('connect', connectHandler);를 통해 이벤트를 받습니다.
-- express 프레임워크, react.js 프레임워크 등이 있습니다.
+
+
+- Libuv는 기본적으로 비동기작업을 수행하기 위해 4개의 스레드를 스레드 풀에 할당하여 놓습니다. 환경 설정으로 늘릴 수 있습니다.
+- Node.js에 이벤트 루프는 6개의 phase로 구분 되어있습니다.
+- timer, pending callbacks, idle/prepare, poll, check, close callbacks로 이루워져 있습니다.
+- timers 에서는 setTimeout(), setInterval()로 스케줄링한 콜백을 실행합니다.
+- pending callback 에서는 다음 루프 반복으로 연기된 I/O콜백들을 실행합니다.(TCP 오류 같은 시스템 작업의 콜백을 실행)
+- idle/prepare는 내부용으로만 사용합니다.
+- poll 은 새로운 I/O 이벤트를 가져옵니다. 
+- check 에선 SetImmediate() 콜백은 여기서 실행 됩니다.
+- close callbacks 에선 일부 close 콜백들을 실행 합니다. ex) socket.on('close', ...)
+
+
+- express.js 프레임워크, react.js 프레임워크 등이 있습니다.
 - app = express()를 생성 후 app.get으로 router을 생성 후 처리합니다.
 
 - EJS 엔진이란 웹 페이지를 표시하는 기본적인 템플릿 엔진입니다.
@@ -22,6 +35,7 @@
   - <% 스크립트 %> 스크립트를 작성하고 렌더링 할 때 실행 합니다. <script>태그는 클라이언트에 보내져서 실행되지만, <% 태그는 서버 Node.js에서 실행되어 결과가 클라이언트로 보내집니다.
 
 - Node.js와 궁합이 잘 맞는 DB는 MongoDB입니다.
-
-
 - PostMan 이란 HTTP 패킷을 요청하고 분석 할 수 있는 툴입니다.
+
+- <a href="https://tk-one.github.io/2019/02/07/nodejs-event-loop/">이벤트 루프 참조 문헌1</a>
+- <a href="https://nodejs.org/ko/docs/guides/event-loop-timers-and-nexttick/">이벤트 루프 참조 문헌2</a>
