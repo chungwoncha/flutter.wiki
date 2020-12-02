@@ -27,6 +27,9 @@
 
 - setImmediate()는 이어진 순회나 이벤트 루프의 'tick'에서 실행됩니다.
 - process.nextTick()은 같은 단계에서 바로 실행됩니다.
+- nextTick큐와 microTask규는 Node.js에 포함 된 기술 입니다. 가장 높은 우선 순위를 가지고 있습니다.
+- microTask큐는 promise 큐입니다.
+
 
 
 - express.js 프레임워크, react.js 프레임워크 등이 있습니다.
