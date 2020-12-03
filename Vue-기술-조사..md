@@ -2,7 +2,7 @@
 - Dom의 구조에 Text, 속성, 데이터를 바인딩 할 수 있습니다.
 
 
--Vue 인스턴스 구조
+- Vue 인스턴스 구조
   - el (htmlElement)
   - props (부모 컴포넌트로부터 받은 property들의 객체 또는 배열)
   - template 
