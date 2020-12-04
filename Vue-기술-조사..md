@@ -1,3 +1,5 @@
+<h3> 1일차</h3>
+
 - Vue앱은 단일 DOM 요소에 연결되어 DOM 요소를 완전히 제어합니다.
 - Dom의 구조에 Text, 속성, 데이터를 바인딩 할 수 있습니다.
 
@@ -49,9 +51,31 @@
 - v-if을 하나 이상의 엘리먼트를 포함하려면 <template>로 묶어 v-if를 사용가능합니다.
 - v-else-if, v-else도 사용 가능합니다.
 - v-if,v-else에서 다른 조건에 같은 두 엘리먼트에 키값을 지정하여 사용하면 재사용을 하지 않습니다.
+
+<h3> 2일차</h3>
+
 - v-for은 "item in items"로 선언하며 "(item, index) in items"로 0부터 시작하는 인덱스 옵션도 지원합니다. (in 대신 of로 대체 할 수 있습니다)
 - 객체의 속성도 v-for 할 수 있습니다. "(value, name, index) in object"로  세개의 인자 중 처음은 값을, 두번째는 name을, 세번째는 index를 받아옵니다.
 - 배열을 대체하는 방법 중 filter(), concat(), slice()은 새로운 배열로 반환합니다. 다른 메소드는 기존 배열을 변경 합니다.
 - 반응형 시스템인 Vue에서 인덱스로 배열 항목을 직접 설정, 배열의 길이를 수정하는 경우 변경 사항을 감지 할 수 없습니다.
 - 인덱스로 배열을 직접 설정할때는 Vue.set(vm.items, indexOfItem, newValue), .splice(indexOfItem, 1, newValue)을 이용합니다.
+- 'Vue.set(userProfile, 'age', 27)'을 통해서 userProfile 데이터에 age라는 변수에 27이란 값을 추가합니다. 또는 Object.assign(userProfile,{ age:27, favoriteColor: 'Vue Grean'}) 가능 합니다.
 - 배열의 길이를 수정 할때는 .splice(newLength)을 이용합니다.
+- v-for와 v-if가 같은 노드에 존재 한다면 v-for가 높은 순위를 가집니다. 하지만 같은 노드에 쓰는 것을 권장하지 않습니다.
+- v-for는 컴포넌트와 같이 사용 가능하며 props를 사용하여 데이터 전달을 위해 key를 필수 적으로 가져야 합니다.
+- 이벤트 핸들러에 붙여서 쓰는 수식어를 제공합니다.
+- .stop(이벤트 전파 중단), .prevent(동작 방지), .capture(이벤트 리스너 추가), .self(이벤트가 이 엘리먼트에서 전달될 때만 처리), .onec, .passive(비동기 처리?)등이 있습니다.
+- 키 이벤트의 수식어도 존재 합니다.
+- .ctrl, .alt, .shift, .meta, .exact(설정 된 것만.?)가 있습니다.
+- v-model은 기본적으로 사용자 입력 이벤트에 대한 데이터를 업데이트 합니다.
+- text와 textarea 태그는 value속성과 input 이벤트를 사용하고, checkBox와 radioButton은 checked속성과 change이벤트, select태그는 value를 prop으로 change를 이벤트로 사용합니다.
+- v-model에도 수식어가 존재 합니다. .lazy(입력 이벤트 후 데이터와 동기화), .number(숫자로 형변환), .trim(자동으로 trim)이 있습니다.
+- 컴포넌트란 Vue 인스턴스기도 하면서 html 엘리먼트를 확장하여 재사용 가능한 코드를 캡슐화 합니다.
+- <ul>, <ol>, <table>,<select>와 같이 안에 제한이 있는 엘리먼트에서 사용시 문제가 발생합니다. 그땐 'is'란 특수 속성을 사용합니다.
+- 컴포넌트 사용시 대부분 옵션을 사용 할 수 있지만 data는 함수로 설정해야 합니다. 선언하지 않으면 에러가 발생합니다?. 데이터 객체를 공유하면 생성한 컴포넌트들이 같이 동작합니다.
+- 컴포넌트 부모 자식 관계에선 props는 자식으로, events는 부모로 통신합니다.
+- html 속성은 대소문자 구별을 하지 않기 때문에 하이픈구문을 사용해야 합니다.
+- 객체의 모든 속성을 props로 전달 하려면 v-bind로 인자 없이 쓸 수 있습니다.
+- Props는 부모 속성이 업데이트 되면 자식으로 전달 되지만 그 반대는 안됩니다.
+- 단방향 데이터 흐름-?
+- prop에 요구사항을 지정 할 수 있습니다. type, [String,Number](여러개가 가능한 타입), required(반드시 필요), default(기본값), function(함수 사용 가능), validator(유효성 검사)이 있습니다. type으론 String, Number, Boolean, Function, Object, Array, Symbol이 있습니다.
