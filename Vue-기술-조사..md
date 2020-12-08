@@ -79,3 +79,75 @@
 - Props는 부모 속성이 업데이트 되면 자식으로 전달 되지만 그 반대는 안됩니다.
 - 단방향 데이터 흐름-?
 - prop에 요구사항을 지정 할 수 있습니다. type, [String,Number](여러개가 가능한 타입), required(반드시 필요), default(기본값), function(함수 사용 가능), validator(유효성 검사)이 있습니다. type으론 String, Number, Boolean, Function, Object, Array, Symbol이 있습니다.
+
+<h3> 3일차</h3>
+
+- v-on을 자동으로 확장하는 수식어로 .sync가 있습니다. '<comp :foo.sync="bar"/>'는 '<comp :foo='bar' @update:foo= "val => bar = val"/>와 같습니다.
+- 하위 컴포넌트가 foo를 갱신 하기 위해선 이벤트를 보내야 합니다. ex)'this.$emit('update:foo', newValue)
+- slot은 html 렌더링을 처리합니다.
+- 컴포넌트를 메모리(캐쉬)에 유리 하려면 <keep-alive>로 매핑하면 됩니다. 예제에서는 탭에서 인스턴스가 처음 생성 될때 캐시 되어 사용하고 있습니다.
+- 자식 컴포넌트 참조 $ref?로 접근할 수 있습니다.
+- props에 특정 타입을 넘기려면 object 타입으로 생성해서 키와 타입을 입력하면 됩니다.
+- 전달된 prop의 형태를 바꾸어야 하는 경우엔 computed:를 사용합니다.
+- 컴포넌트의 부모 엘리먼트가 상속된 속성을 갖지 않기를 원하는 경우엔 inheritAttrs: false 사용하고 inheritAttrs: false과 $attrs를 이용하면 수동으로 전달할 속성을 선택 할 수 있습니다.
+- 컴포넌트에서 루트 엘리먼트의 네이티브 이벤트를 직접 감지하고 싶은 경우엔 .native를 사용합니다.
+- $listeners 속성을 이용하여 부모 엘리먼트가 가진 이벤트 리스너를 특정 자식에게 전달 할 수 있습니다.
+- 양방향 바인딩을 사용 할때는 v-on:이벤트.sync 를 사용합니다. 표현식은 동작 하지 않습니다.
+- 여러개의 props를 한번에 전달하지 위해선 v-bind.sync를 사용할 수 있습니다.
+- v-slot의 단축표기는 #으로 대처 가능합니다. ex) v-slot:header === #header
+- slot과 slot-scope는 v-slot으로 변경됩니다. slot과 slot-scope는 삭제 될 예정입니다.
+- 컴포넌트에 의존성 주입하기 위해서 provide, inject 옵션을 사용합니다.
+- provide는 data 및 methods를 정희하여 모든 하위 자식들에게 제공 합니다.
+- inject는 특정 속성을 받아 추가 할 수 있도록 합니다.
+- $on(eventName, eventHandler)을 이용한 이벤트 받기, $once(eventName, eventHandler) 단발성 이벤트, $off(eventName, eventHandler)이벤트 중단으로 쓸수 있습니다.
+- 인라인 템플릿?
+- x-Templates?
+- transition 컴포넌트로 싸여진 엘리먼트가 삽입되서나 삭제 될때 일어납니다.
+- v-enter(진입), v-leave(진출) 트랜지션에는 네가지 클래스가 적용됩니다.
+- v-enter는 enter의 시작 상태, 엘리먼트가 삽입되기 전에 적용되고 한 프레임 후에 제거됩니다.
+- v-enter-active는 enter에 대한 활성 및 종료 상태.엘리먼트가 삽입되기 전에 적용됩니다. 트랜지션 / 애니메이션이 완료되면 제거됩니다.
+- v-enter-to은 진입상태 끝에서 실행됩니다. 엘리먼트가 삽입 된 후 트랜지션/이니메이션이 끝나면 제거되는 하나의 프레임을 추가했습니다.
+- v-leave도 진입이 아닌 진출 상황에서 같은 동작을 합니다.
+- transition과 animation으로 효과를 줄 수 있습니다.
+- :duration="1000", :duration="{ enter:200, leave:400}" 으로 진입 진출 시간도 지정 할 수 있습니다. 
+- 트랜지션 모드로는 mode = 'in-out'(처음에는 새로운 엘리먼트가 트랜지션되고, 완료되면 현재 엘리먼트가 트랜지션 됩니다), 'out-in'(현재 엘리먼트가 먼저 트랜지션되고, 완료되면 새로운 요소가 바뀝니다.)
+- 트랜지션을 v-for를 사용하여 동시에 렌더링 하려면 <transition-group> 컴포넌트를 사용합니다.
+- 실제 요소는 <span>을 렌더링 하고 tag 속성으로 렌더링 된 요소를 변경 할 수 있습니다.
+- 아이템이 위치를 바꿀 때 추가되는 v-move클래스 이용합니다.
+- mixins는 Vue 컴포넌트에 재사용 가능한 기능을 배포하는 방법 입니다.
+- mixin을 사용할 컴포넌트 정의는 Vue.extend({ mixins: [e]})로 합니다.
+- mixin을 통해 컴포넌트가 병합되고 객체 내에 충돌하는 키가 있다면 컴포넌트(mixin실행 한 곳)가 우선 순위를 갖습니다.
+- mixin은 전역 변수로 사용 할 수 있습니다. 하지만 그 이후에 생선된 모든 vue 인스턴스에 영향을 미칩니다. 
+- 디렉티브는 directives 옵션으로 지시어를 지정 할 수 있습니다. 전역, 지역으로 등록 하고 사용 할 수 있습니다.
+- 디렉티브에 여러가지 훅 함수를 제공 할 수 있습니다.
+  - bind : 디렉티브가 처음 엘리먼트에 바인딩 될 때 한번만 호출 됩니다.
+  - inserted : 바인딩 된 엘리먼트가 부모 노드에 삽입 되었을때 호출 됩니다.
+  - update : 포함하는 컴포넌트가 업데이트 된 후 호출 됩니다. 그러나 자식이 업데이트 되기 전일 가능성도 있습니다.
+  - componentUpdated : 포함하고 있는 컴포넌트와 그 자식들이 업데이트 된 후에 호출 됩니다.
+  - unbind : 디렉티브가 엘리먼트로부터 언바인딩 된 경우에만 한번 호출 됩니다.
+- 디렉티브 훅은 다음을 전달인자로 사용 할 수 있습니다.
+  - el: 디렉티브가 바인딩 된 엘리먼트. 이 것을 사용하면 DOM조작을 할 수 있습니다.
+  - binding 
+    - name : 디렉티브 이름, v- 프리픽스는 없습니다.
+    - value : 디렉티브에서 전달 받은 값입니다.
+    - oldValue : 이전 값으로서 update와 componentUpdate에서만 사용하여 값의 변경을 알 수 있습니다.
+    - expression : 표현식 문자열.
+    - arg : 디렉티브의 전달인자, 있는 경우에만 존재 합니다.
+    - modifiers : 포함된 수식어 객체, 있는 경우에만 존재 합니다.
+  - vnode :
+  - oldvnode : 이전의 버추얼 노드.update와 componentUpdate에서 존재합니다.
+- 디렉티브에 여러 값을 넘길 땐 javascript 객체 리터럴로 전달 할 수 있습니다.
+- createElement 함수로 virtual Dom을 만듭니다.
+  - 첫번째 인자 : HTML태그 이름, 컴포넌트 옵션 또는 함수 입니다.
+  - 두번째 인자 : 템플릿에서 사용할 데이터 객체(Object)입니다. 선택 사항입니다.
+  - 세번째 인자 : vNode의 자식들을 createElement로 생성하거나 등록 할 수 있습니다. 배열 형태로 등록 되며 선택사항입니다.
+- 함수형 컴포넌트는 functional: true 를 추가한 후에 context를 전달 합니다. this.$slot.default => context.children으로 this.level=>context.props.level 로 변경합니다.
+- 함수형 컴포넌트 context엔
+  - props : 전달 받은 props에 대한 객체.
+  - children : VNode 자식의 배열.
+  - slots : 슬롯 객체를 반환하는 함수.
+  - scopedSlotes : 일반 슬롯은 함수로 표현하고 범위 슬롯을 표현합니다.
+  - data : 컴포넌트에 전달된 전체 데이터 객체.
+  - parent : 상위 컴포넌트에 대한 참조.
+  - listeners : 부모에게 등록 된 이벤트 리스너를 가진 객체.
+  - injections : resolve injection을 가집니다.?
