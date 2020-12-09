@@ -81,6 +81,7 @@
 - html 속성은 대소문자 구별을 하지 않기 때문에 하이픈구문을 사용해야 합니다.
 - 객체의 모든 속성을 props로 전달 하려면 v-bind로 인자 없이 쓸 수 있습니다.
 - Props는 부모 속성이 업데이트 되면 자식으로 전달 되지만 그 반대는 안됩니다.
+- prop은 HTML에서는 대문자를 소문자로 변경하여 읽기 때문에 카멜케이스(대소문자 혼용)으로 prop의 이름을 정한 경우 DOM템플릿 안에서는 케밥케이스(-로 연결 된 구조)를 사용해야 합니다.
 - 단방향 데이터 흐름-?
 - prop에 요구사항을 지정 할 수 있습니다. type, [String,Number](여러개가 가능한 타입), required(반드시 필요), default(기본값), function(함수 사용 가능), validator(유효성 검사)이 있습니다. type으론 String, Number, Boolean, Function, Object, Array, Symbol이 있습니다.
 
