@@ -53,6 +53,7 @@
 - v-if을 하나 이상의 엘리먼트를 포함하려면 \<template\>로 묶어 v-if를 사용가능합니다.
 - v-else-if, v-else도 사용 가능합니다.
 - v-if,v-else에서 다른 조건에 같은 두 엘리먼트에 키값을 지정하여 사용하면 재사용을 하지 않습니다.
+- v-if는 토글 비용이 더 높은 반면 v-show는 초기 렌더링 비용이 높습니다. 따라서 런타임 중에 변경이 자주 일어날 경우엔 v-show를, 런타임에 조건이 변경되지 않는 경우엔 v-if를 선호 합니다.
 
 <h3> 2일차</h3>
 
@@ -61,14 +62,15 @@
 - 배열을 대체하는 방법 중 filter(), concat(), slice()은 새로운 배열로 반환합니다. 다른 메소드는 기존 배열을 변경 합니다.
 - 반응형 시스템인 Vue에서 인덱스로 배열 항목을 직접 설정, 배열의 길이를 수정하는 경우 변경 사항을 감지 할 수 없습니다.
 - 인덱스로 배열을 직접 설정할때는 Vue.set(vm.items, indexOfItem, newValue), .splice(indexOfItem, 1, newValue)을 이용합니다.
-- 'Vue.set(userProfile, 'age', 27)'을 통해서 userProfile 데이터에 age라는 변수에 27이란 값을 추가합니다. 또는 Object.assign(userProfile,{ age:27, favoriteColor: 'Vue Grean'}) 가능 합니다.
+- 'Vue.set(userProfile, 'age', 27)'을 통해서 userProfile 데이터에 age라는 변수에 27이란 값을 추가합니다. 새로운 반응형 속성 추가는 Object.assign(userProfile,{ age:27, favoriteColor: 'Vue Grean'}) 가능 합니다.
 - 배열의 길이를 수정 할때는 .splice(newLength)을 이용합니다.
 - v-for와 v-if가 같은 노드에 존재 한다면 v-for가 높은 순위를 가집니다. 하지만 같은 노드에 쓰는 것을 권장하지 않습니다.
 - v-for는 컴포넌트와 같이 사용 가능하며 props를 사용하여 데이터 전달을 위해 key를 필수 적으로 가져야 합니다.
 - 이벤트 핸들러에 붙여서 쓰는 수식어를 제공합니다.
 - .stop(이벤트 전파 중단), .prevent(동작 방지), .capture(이벤트 리스너 추가), .self(이벤트가 이 엘리먼트에서 전달될 때만 처리), .onec, .passive(비동기 처리?)등이 있습니다.
 - 키 이벤트의 수식어도 존재 합니다.
-- .ctrl, .alt, .shift, .meta, .exact(설정 된 것만.?)가 있습니다.
+- .ctrl, .alt, .shift, .meta, .exact(설정 된 것만 포함?)가 있습니다.
+- v-on을 사용하면 viewModel이 파기되면 이벤트 리스너들도 사라집니다.
 - v-model은 기본적으로 사용자 입력 이벤트에 대한 데이터를 업데이트 합니다.
 - text와 textarea 태그는 value속성과 input 이벤트를 사용하고, checkBox와 radioButton은 checked속성과 change이벤트, select태그는 value를 prop으로 change를 이벤트로 사용합니다.
 - v-model에도 수식어가 존재 합니다. .lazy(입력 이벤트 후 데이터와 동기화), .number(숫자로 형변환), .trim(자동으로 trim)이 있습니다.
@@ -120,7 +122,7 @@
 - mixin을 사용할 컴포넌트 정의는 Vue.extend({ mixins: [e]})로 합니다.
 - mixin을 통해 컴포넌트가 병합되고 객체 내에 충돌하는 키가 있다면 컴포넌트(mixin실행 한 곳)가 우선 순위를 갖습니다.
 - mixin은 전역 변수로 사용 할 수 있습니다. 하지만 그 이후에 생선된 모든 vue 인스턴스에 영향을 미칩니다. 
-- 디렉티브는 directives 옵션으로 지시어를 지정 할 수 있습니다. 전역, 지역으로 등록 하고 사용 할 수 있습니다.
+- 디렉티브는 directives 옵션으로 지시어를 지정 할 수 있습니다. 전역, 지역으로 등록 하고 사용 할 수 있습니다. html에서 v-지시어 로 사용 가능합니다.
 - 디렉티브에 여러가지 훅 함수를 제공 할 수 있습니다.
   - bind : 디렉티브가 처음 엘리먼트에 바인딩 될 때 한번만 호출 됩니다.
   - inserted : 바인딩 된 엘리먼트가 부모 노드에 삽입 되었을때 호출 됩니다.
