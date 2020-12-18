@@ -1,0 +1,25 @@
+- 모든 구성 요소는 모듈 식 응답 식 및 성능을 주요한 내용으로 개발하였습니다.
+- 머티리얼 디자인으로 자성된 구성요소로 설계되어 있습니다.
+- 매주 패치를 적용하고 주요 릴리스(LTS)는 이전의 마이너 버전에 대한 18개월 장기 지원이 붙어 있습니다.
+- qol이란?
+- polyfil은 HTML5 및 CSS3와 오래된 브라우저 사이의 간격을 메꾸는 역할을 담당합니다.(플러그인)
+- 바벨은 ESNext 에서 지원하는 문법을 ES5 문법으로 번역해주지만 ES6는 번역이 힘듭니다.
+- vuetify/lib은 es6로 컴파일 됩니다.
+- this.$vuetify.breakpoint.name은 뷰포트 크기를 나타냅니다.
+- mobile-breakpoint="1024" 1024px보다 작을 경우엔 모바일 화면으로 변경됩니다.
+- Vuetify.config 부트 스트랩 옵션을 수정하기 위한 전역 구성 옵션입니다.
+- vuetify는 옵션은 클래스로 정해져 있으면 가져다가 쓰면 됩니다.
+- treeshaking은 불필요한 코드를 제거하는 방식입니다.
+- sass, scss를 이용하여 vue.config.js에 선언된 전역 변수를 변경할 수 있습니다.
+- MD란 Message Digest (메세지 암호화)입니다.
+- RTL이란 Register Transfer Leve의 약자로 하드웨어 레지스터들 간의 신호흐름을 설명한것 입니다.
+- 21년 3분기쯤 3.0버전 출시 예정입니다. Vue와 같은 버전은 따라갑니다.
+- Nuxt는 react에서 next에서 영감을 받아 제작하였습니다. 라우팅을 자동으로 생성, layout store와 같은 요소들을 구분을 지어주고 필요한 항목들을 처리등 합니다.
+- webpack이란 
+- unit Test는 모듈별 테스트함으로서 장점으론 문제점 발견과 변경이 쉽고, 통합이 간단합니다.
+- a11y는 접근성이라는 뜻입니다.
+- Activator slots은 슬롯 범위를 통해 필요한 옵션들 전달합니다.
+- RTL을 지원하고 있습니다.(오른쪽에서 왼쪽으로 표현)
+
+- Vuetify엔 lang옵션으로 번역을 지원합니다.
+- Preset에 7개의 Material Studies 중 선택해서 지정 할 수 있습니다. (Basil, Crane, Fortnightly, Owl, Rally, Reply, Shrine)
