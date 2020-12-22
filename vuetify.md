@@ -23,3 +23,15 @@
 
 - Vuetify엔 lang옵션으로 번역을 지원합니다.
 - Preset에 7개의 Material Studies 중 선택해서 지정 할 수 있습니다. (Basil, Crane, Fortnightly, Owl, Rally, Reply, Shrine)
+
+- Vuetify는 12구획으로 나누어진 그리드 시스템을 지원합니다.
+- v-container와 v-layout, v-flex 컴포넌트로 이루워져 있습니다.
+- v-container는 중앙 중심의 페이지에 적용 되고 전체 너비를 이용하려면 fluid를 prop으로 전달합니다.
+- v-layout은 각 섹션을 분리하는데 사용합니다.
+- v-flex는 엘리먼트의 크기나 위치를 쉽게 잡아두는 도구입니다. css와 같은 도구입니다.
+- v-app-bar 영역과 v-toolbar-title은 제목을 표기합니다.
+- IE11과 safari9을 지원하기 위해서 babel-polyfill을 설치해야 하고 IE9과 IE10은 지원하지 않습니다.
+- v-row는 열은 최대 12개까지 사용 가능합니다.
+- breakpoint로 화면 크기에 대한 조건으로 UI를 표현 할 수 있습니다.
+- helper class는 margin, padding 에 0-16까지 값을 정의 할 수 있으며 {property}{direction}-{size}형식으로 표현 합니다.
+- typography은 텍스트를 크기, 위치, 변환 등을 제어합니다.
